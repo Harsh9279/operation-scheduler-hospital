@@ -1,0 +1,31 @@
+<h2>Doctors</h2>
+
+<input id="name" placeholder="Doctor Name">
+<input id="speciality" placeholder="Speciality">
+
+<button onclick="addDoctor()">Add Doctor</button>
+
+<ul id="list"></ul>
+
+<script type="module">
+import { db } from "../js/firebase.js";
+import { collection, addDoc, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+window.addDoctor = async ()=>{
+ await addDoc(collection(db,"Doctors"),{
+   name:name.value,
+   speciality:speciality.value
+ });
+ load();
+}
+
+async function load(){
+ list.innerHTML="";
+ const snap = await getDocs(collection(db,"Doctors"));
+ snap.forEach(d=>{
+  list.innerHTML += `<li>${d.data().name} - ${d.data().speciality}</li>`;
+ });
+}
+load();
+</script>

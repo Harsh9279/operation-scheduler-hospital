@@ -1,0 +1,41 @@
+<h2>Admin Analytics Dashboard</h2>
+
+<div style="margin:20px 0">
+<a href="schedule.html">Schedule Operation</a> |
+<a href="doctors.html">Manage Doctors</a> |
+<a href="patients.html">Manage Patients</a> |
+<a href="viewSchedules.html">View Schedules</a>
+</div>
+
+<hr>
+
+<h3>System Statistics</h3>
+
+<p style="color:cyan">Total Doctors: <span id="doc"></span></p>
+<p style="color:lightgreen">Total Patients: <span id="pat"></span></p>
+<p style="color:orange">Total Surgeries: <span id="sur"></span></p>
+
+
+
+<script type="module">
+
+import { db } from "../js/firebase.js";
+
+import { collection, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+async function loadStats(){
+
+ const doctors = await getDocs(collection(db,"Doctors"));
+ doc.innerText = doctors.size;
+
+ const patients = await getDocs(collection(db,"Patients"));
+ pat.innerText = patients.size;
+
+ const schedules = await getDocs(collection(db,"operationSchedules"));
+ sur.innerText = schedules.size;
+}
+
+loadStats();
+
+</script>

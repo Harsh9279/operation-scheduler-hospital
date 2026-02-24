@@ -1,0 +1,31 @@
+<h2>Patients</h2>
+
+<input id="pname" placeholder="Patient Name">
+<input id="age" placeholder="Age">
+
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script type="module">
+import { db } from "../js/firebase.js";
+import { collection, addDoc, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+window.add = async ()=>{
+ await addDoc(collection(db,"Patients"),{
+  name:pname.value,
+  age:age.value
+ });
+ load();
+}
+
+async function load(){
+ list.innerHTML="";
+ const snap = await getDocs(collection(db,"Patients"));
+ snap.forEach(d=>{
+   list.innerHTML+=`<li>${d.data().name} (${d.data().age})</li>`;
+ });
+}
+load();
+</script>

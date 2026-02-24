@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head><title>Schedule Operation</title></head>
+<body>
+<h2>Schedule Operation</h2>
+
+<form id="scheduleForm">
+<input id="patientName" placeholder="Patient Name" required>
+<input id="doctorName" placeholder="Doctor Name" required>
+<input id="otNumber" placeholder="OT Number" required>
+<input id="anesthesiaType" placeholder="Anesthesia Type">
+<input id="anesthesiologist" placeholder="Anesthesiologist Name">
+<input id="assistantSurgeon" placeholder="Assistant Surgeon">
+<input id="nurses" placeholder="Nurses (comma separated)">
+<input type="datetime-local" id="operationTime" required>
+<textarea id="remarks" placeholder="Doctor Remarks"></textarea>
+<select id="status">
+<option>Scheduled</option>
+<option>Emergency</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+
+<input id="drugs" placeholder="Drugs Used">
+<input id="instruments" placeholder="Instruments Used">
+
+<input type="file" id="report">
+<select id="status" required>
+  <option value="Scheduled">Scheduled</option>
+  <option value="Emergency">Emergency</option>
+  <option value="Completed">Completed</option>
+  <option value="Cancelled">Cancelled</option>
+</select>
+
+<button>Schedule</button>
+</form>
+
+<script type="module">
+import { createSchedule } from "../js/scheduler.js";
+import { uploadReport } from "../js/scheduler.js";
+
+
+scheduleForm.addEventListener("submit", async e=>{
+ e.preventDefault();
+
+ let url="";
+ if(report.files[0]){
+   url = await uploadReport(report.files[0]);
+ }
+
+ await createSchedule({
+   patientName: patientName.value,
+   doctorName: doctorName.value,
+   otNumber: otNumber.value,
+   anesthesiaType: anesthesiaType.value,
+   anesthesiologist: anesthesiologist.value,
+   assistantSurgeon: assistantSurgeon.value,
+   nurses: nurses.value.split(","),
+   operationTime: operationTime.value,
+   remarks: remarks.value,
+   status: status.value,
+   drugs: drugs.value,
+   instruments: instruments.value,
+   reportURL: url
+ });
+
+ alert("Operation Scheduled");
+});
+
+</script>
+
+</body>
+</html>

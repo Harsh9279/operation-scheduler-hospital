@@ -1,0 +1,19 @@
+<h2>All Operation Schedules</h2>
+<ul id="list"></ul>
+
+<script type="module">
+import { db } from "../js/firebase.js";
+import { collection, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+const snap = await getDocs(collection(db,"operationSchedules"));
+
+snap.forEach(d=>{
+ const s = d.data();
+ list.innerHTML += `
+ <li>
+ ${s.patientName} | ${s.doctorName} | OT ${s.otNumber}
+ | ${s.operationTime}
+ </li>`;
+});
+</script>
